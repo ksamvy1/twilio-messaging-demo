@@ -1,12 +1,6 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
-import twilio from 'twilio';
+const twilio = require('twilio');
 
-const client = twilio(
-  process.env.TWILIO_ACCOUNT_SID,
-  process.env.TWILIO_AUTH_TOKEN
-);
-
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+module.exports = async function handler(req, res) {
   // Enable CORS
   res.setHeader('Access-Control-Allow-Credentials', 'true');
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -32,8 +26,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Validate phone number format (basic validation)
     const phoneRegex = /^\+?[1-9]\d{1,14}$/;
     if (!phoneRegex.test(to.replace(/\s/g, ''))) {
-      return res.status(400).json({ error: 'Invalid phone number format' });
+      return res.status(400).json({ error: 'Invalid phone number format. Use format: +1234567890' });
     }
+
+    // Initialize Twilio client
+    const client = twilio(
+      process.env.TWILIO_ACCOUNT_SID,
+      process.env.TWILIO_AUTH_TOKEN
+    );
 
     // Send SMS using Twilio
     const result = await client.messages.create({
@@ -52,7 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       timestamp: new Date().toISOString()
     });
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Twilio error:', error);
     
     // Handle specific Twilio errors
@@ -69,4 +69,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       message: error.message || 'Unknown error occurred'
     });
   }
-}
+};

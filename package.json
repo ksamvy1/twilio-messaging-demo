@@ -1,0 +1,26 @@
+{
+  "name": "twilio-messaging-demo",
+  "version": "1.0.0",
+  "description": "A full-stack web application that demonstrates Twilio's Programmable Messaging API for sending SMS messages. Built with React, Vite, and Vercel Serverless Functions.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vercel/node": "^5.5.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "twilio": "^5.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}
