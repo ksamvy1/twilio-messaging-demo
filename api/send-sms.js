@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
     // Send SMS using Twilio
     const result = await client.messages.create({
       body: message,
-      from: process.env.TWILIO_PHONE_NUMBER,
+      from: process.env.TWILIO_PHONE_NUMBER || '+18475841026',
       to: to
     });
 
@@ -70,3 +70,4 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+// force deploy
